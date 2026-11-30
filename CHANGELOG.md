@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.18.10](https://github.com/lenneTech/lt-monorepo/compare/v3.18.9...v3.18.10) (2026-11-30)
+
+### Documentation
+
+* **compose:** state that the deploy compose is MongoDB only ([8e801c6](https://github.com/lenneTech/lt-monorepo/commit/8e801c655bca70ab5ebff264943c583786e796ed))
+
 ## [3.18.9](https://github.com/lenneTech/lt-monorepo/compare/v3.18.8...v3.18.9) (2026-11-24)
 
 ### Bug Fixes
