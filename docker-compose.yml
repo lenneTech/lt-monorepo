@@ -19,6 +19,14 @@
 #   IMAGE_NAME  container registry image prefix (e.g. registry.example.com/project)
 #   IMAGE_TAG   image tag = CI commit SHA (defaults to "latest"/"unknown" locally)
 # Runtime config (DB URI, secrets, …) is injected by the platform at deploy time.
+#
+# MongoDB only. A project on nest-server-starter's PostgreSQL variant (PROJECT_SQL_ENGINE in
+# projects/api/src/config.env.ts) does not deploy with this file: `docker stack deploy` refuses
+# compose profiles, and TurboOps ships nothing but this file to the server, so the starter's role
+# script (docker/postgres/initdb/10-roles.sh) cannot be mounted. Deploy such a project on a
+# platform that provisions both database roles (NSC__DATABASE__OWNER_URL, NSC__DATABASE__URL)
+# and a persistent file store (NSC__FILE__STORAGE or NSC__S3__BUCKET), instead of adding a
+# postgres service here.
 # =====================================================================================================================
 services:
   # === DATABASE ===
