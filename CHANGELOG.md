@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.18.11](https://github.com/lenneTech/lt-monorepo/compare/v3.18.10...v3.18.11) (2026-12-01)
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn to 7.1.2 for GHSA-ghv9-86vm-4v8m ([1e522c3](https://github.com/lenneTech/lt-monorepo/commit/1e522c3911c359d3c5dd3536711e30901a665080))
+
 ## [3.18.10](https://github.com/lenneTech/lt-monorepo/compare/v3.18.9...v3.18.10) (2026-11-30)
 
 ### Documentation
