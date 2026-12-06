@@ -332,3 +332,5 @@ App and API are deployed together but versioned independently. To tell at a glan
 - The **App** shows + compares both builds under **`/app/admin/system`** and warns when the App and API commits differ (a sign of a partial / stale rollout).
 
 Version numbers are per-component and may legitimately differ; only the commit is compared. Local builds without CI report `unknown` and never trigger the warning.
+
+Both images also get the build number (`APP_VERSION_BUILD`, the CI pipeline counter). `GET /meta`, `/health-check` and `/app/admin/system` then show the version as `<Major>.<Minor>.<Build>`: Major.Minor raised by hand, for the API in `projects/api/src/meta.json` (not its `package.json`), for the App in `projects/app/package.json`, and the build number in the patch position. It needs no release commit, tag or token, and a promotion carries it along with the image.

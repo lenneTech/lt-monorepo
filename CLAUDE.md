@@ -115,6 +115,18 @@ never triggers the warning. When deploying with a different tool than the bundle
 `docker-compose.yml`, just ensure `APP_VERSION_COMMIT` is passed as a build arg
 to both images (= the CI commit SHA).
 
+**Build number — the version people read.** Next to the commit, both images get
+`APP_VERSION_BUILD` = the project's CI pipeline counter (`BUILD_NUMBER`, from
+`CI_PIPELINE_IID` / `github.run_number`; the cluster deploy pipeline passes it too). The
+version shown is then `<Major>.<Minor>.<Build>`: Major.Minor of the API from
+`projects/api/src/meta.json` (what `GET /meta` and `/health-check` read, not
+`projects/api/package.json`), of the App from `projects/app/package.json`, raised
+by hand in the MR that brings users something noticeably new (Minor) or breaks what they
+knew (Major); bug fixes raise nothing, the build number grows anyway. Nothing is written
+back into the repository: no release commit, no tag, no token. A promotion carries the
+image and with it the version. Local builds have no build number and show the version
+from those two files.
+
 ## Local Development (Parallel Projects)
 
 To run this project alongside other lt-projects on the same machine without colliding on `localhost:3000`/`localhost:3001` and without cross-wiring auth cookies:

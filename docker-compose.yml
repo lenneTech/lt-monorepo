@@ -15,9 +15,14 @@
 # compared to detect a mismatched / stale container after a partial rollout.
 # Locally (no CI) it defaults to "unknown", which suppresses the drift warning.
 #
+# Next to it, APP_VERSION_BUILD carries BUILD_NUMBER (the CI pipeline counter): the
+# version people read becomes <Major>.<Minor>.<Build>, Major.Minor from the API's
+# src/meta.json and the App's package.json.
+#
 # Required env (e.g. from .gitlab-ci.yml or `.env`):
 #   IMAGE_NAME  container registry image prefix (e.g. registry.example.com/project)
 #   IMAGE_TAG   image tag = CI commit SHA (defaults to "latest"/"unknown" locally)
+#   BUILD_NUMBER  CI pipeline counter for APP_VERSION_BUILD (empty locally)
 # Runtime config (DB URI, secrets, …) is injected by the platform at deploy time.
 #
 # MongoDB only. A project on nest-server-starter's PostgreSQL variant (PROJECT_SQL_ENGINE in
@@ -82,6 +87,9 @@ services:
         # IMAGE_TAG is the CI commit SHA (see .gitlab-ci.yml) — bake it in so the
         # running API can report its exact build via GET /meta + /health-check.
         APP_VERSION_COMMIT: ${IMAGE_TAG:-unknown}
+        # BUILD_NUMBER is the CI pipeline counter (see .gitlab-ci.yml): GET /meta and
+        # /health-check report it and show the version as <Major>.<Minor>.<Build>.
+        APP_VERSION_BUILD: ${BUILD_NUMBER:-}
     image: ${IMAGE_NAME}/api:${IMAGE_TAG:-latest}
     expose:
       - "3000"
@@ -127,6 +135,8 @@ services:
         # server reads at runtime — so /app/admin/system can show + compare the App
         # build without the commit ever invalidating the app's build layer.
         APP_VERSION_COMMIT: ${IMAGE_TAG:-unknown}
+        # Same pipeline counter as the API's: /app/admin/system shows <Major>.<Minor>.<Build>.
+        APP_VERSION_BUILD: ${BUILD_NUMBER:-}
     image: ${IMAGE_NAME}/app:${IMAGE_TAG:-latest}
     expose:
       - "3000"

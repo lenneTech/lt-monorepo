@@ -17,7 +17,10 @@ image: node:24-alpine
 # Build identity / image coordinates + TurboOps deployment
 # IMAGE_TAG = the CI commit SHA — baked into both images (APP_VERSION_COMMIT) so
 # App and API can be compared to detect a drifted / stale deployment (see
-# docker-compose.yml).
+# docker-compose.yml). BUILD_NUMBER = the project's pipeline counter, baked in as
+# APP_VERSION_BUILD: the version people read becomes <Major>.<Minor>.<Build> (Major.Minor
+# raised by hand in the API's src/meta.json and the App's package.json). No commit, tag or
+# token: it comes from the CI.
 #
 # Deployment runs on TurboOps. Requires two CI/CD variables + one repo file:
 #   TURBOOPS_PROJECT  the TurboOps project slug (= registry namespace + login user)
@@ -28,6 +31,7 @@ image: node:24-alpine
 variables:
   IMAGE_NAME: registry.turbo-ops.de/${TURBOOPS_PROJECT}
   IMAGE_TAG: ${CI_COMMIT_SHA}
+  BUILD_NUMBER: ${CI_PIPELINE_IID}
   # TLS off: the dind daemon of turboops-build listens on tcp 2375 without TLS or
   # authentication. That is only acceptable because the job runs on its own per-build
   # network (FF_NETWORK_PER_BUILD there). Turning TLS on needs a runner change first,

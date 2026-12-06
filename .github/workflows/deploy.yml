@@ -70,6 +70,9 @@ jobs:
       # APP_VERSION_COMMIT (see docker-compose.yml) and the exact tag the
       # TurboOps stage rolls out.
       IMAGE_TAG: ${{ github.sha }}
+      # The workflow's run counter — baked in as APP_VERSION_BUILD, the build number of the
+      # version people read (<Major>.<Minor>.<Build>, see docker-compose.yml).
+      BUILD_NUMBER: ${{ github.run_number }}
       TURBOOPS_PROJECT: ${{ vars.TURBOOPS_PROJECT || secrets.TURBOOPS_PROJECT }}
       TURBOOPS_TOKEN: ${{ secrets.TURBOOPS_TOKEN }}
     steps:
