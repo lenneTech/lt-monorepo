@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.19.0](https://github.com/lenneTech/lt-monorepo/compare/v3.18.11...v3.19.0) (2026-12-06)
+
+### Features
+
+* **ci:** bake the CI pipeline counter into both images as APP_VERSION_BUILD ([5c47985](https://github.com/lenneTech/lt-monorepo/commit/5c47985ab17ce7a05e172203a4d1d4b2eec6174d))
+
+### Chores
+
+* **deps:** raise oxlint to 1.96.0 and oxfmt to 0.81.0 ([952b63c](https://github.com/lenneTech/lt-monorepo/commit/952b63c5d782afc80895a55594535ada1475b7d6))
+
 ## [3.18.11](https://github.com/lenneTech/lt-monorepo/compare/v3.18.10...v3.18.11) (2026-12-01)
 
 ### Bug Fixes
