@@ -110,6 +110,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          check-latest: true
       - name: Verify TurboOps setup
         run: sh scripts/turboops-guard.sh
       # Pinned to the major: an unpinned global install would let a breaking 2.x

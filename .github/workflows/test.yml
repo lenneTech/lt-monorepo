@@ -33,6 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          check-latest: true
       - id: decide
         run: node scripts/ci-projects.mjs
 
@@ -43,6 +44,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          check-latest: true
       # Provision the exact pnpm pinned in package.json (single source of truth).
       # No corepack: Node >= 25 no longer ships it. The +sha512 suffix is stripped;
       # npm enforces registry integrity for the tarball itself.
@@ -81,6 +83,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          check-latest: true
       # Provision the exact pnpm pinned in package.json (single source of truth).
       # No corepack: Node >= 25 no longer ships it. The +sha512 suffix is stripped;
       # npm enforces registry integrity for the tarball itself.
@@ -117,6 +120,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          check-latest: true
       # Provision the exact pnpm pinned in package.json (single source of truth).
       # No corepack: Node >= 25 no longer ships it. The +sha512 suffix is stripped;
       # npm enforces registry integrity for the tarball itself.
@@ -294,6 +298,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          check-latest: true
       - run: npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
       - run: pnpm install --frozen-lockfile
       # `path` is projects/app, NOT projects/app/blob-report. Each shard artifact holds
@@ -323,6 +328,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          check-latest: true
       # Provision the exact pnpm pinned in package.json (single source of truth).
       # No corepack: Node >= 25 no longer ships it. The +sha512 suffix is stripped;
       # npm enforces registry integrity for the tarball itself.
