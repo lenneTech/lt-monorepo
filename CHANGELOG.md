@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.19.1](https://github.com/lenneTech/lt-monorepo/compare/v3.19.0...v3.19.1) (2026-12-13)
+
+### CI/CD
+
+* move the E2E jobs to the Playwright 1.65.2 image ([14682e1](https://github.com/lenneTech/lt-monorepo/commit/14682e1320e94354d6f03e363f12ac7e25be8d9e))
+* let setup-node fetch the newest Node 24 on GitHub runners ([20ec3e7](https://github.com/lenneTech/lt-monorepo/commit/20ec3e7534c00fd114ffebe91e9a98d6fb02a3ce))
+
+### Chores
+
+* **deps:** raise oxlint to 1.97.0, oxfmt to 0.82.0 and pnpm to 11.29.1 ([d6ae780](https://github.com/lenneTech/lt-monorepo/commit/d6ae780ab3377ff544eca13c221707a1ebead386))
+
 ## [3.19.0](https://github.com/lenneTech/lt-monorepo/compare/v3.18.11...v3.19.0) (2026-12-06)
 
 ### Features
