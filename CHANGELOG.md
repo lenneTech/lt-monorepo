@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.20.0](https://github.com/lenneTech/lt-monorepo/compare/v3.19.1...v3.20.0) (2026-12-27)
+
+### Features
+
+* **mongo:** run MongoDB without server-side JavaScript ([d279a22](https://github.com/lenneTech/lt-monorepo/commit/d279a22e3931feae7f2641efb2a76a7a9701e99c))
+
+### Chores
+
+* **deps:** raise oxlint to 1.99.0 and oxfmt to 0.84.0 ([fe799ae](https://github.com/lenneTech/lt-monorepo/commit/fe799ae9035641ddbbac3d94c673fdc1aff91097))
+
 ## [3.19.1](https://github.com/lenneTech/lt-monorepo/compare/v3.19.0...v3.19.1) (2026-12-13)
 
 ### CI/CD
