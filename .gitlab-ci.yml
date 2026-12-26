@@ -170,6 +170,9 @@ api:test:
   services:
     - name: mongo:7
       alias: mongo
+      # Server-side JavaScript off, as in docker-compose.yml: a query that relies
+      # on $where, $function or mapReduce fails here instead of in production.
+      command: ["mongod", "--noscripting"]
   variables:
     # A per-build network with proper DNS aliases for the services, as in app:test.
     # Without it the runner leaves the service on the shared DEFAULT BRIDGE in the
@@ -283,6 +286,8 @@ app:test:
   services:
     - name: mongo:7
       alias: mongo
+      # Server-side JavaScript off, as in api:test and docker-compose.yml.
+      command: ["mongod", "--noscripting"]
   variables:
     # A per-build network, so each job gets proper DNS aliases for its services
     # instead of the deprecated `--link` mode. Note the side effect: with this on,

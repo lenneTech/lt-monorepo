@@ -37,6 +37,12 @@ services:
   # === DATABASE ===
   mongo:
     image: mongo:7
+    # Server-side JavaScript off ($where, $function, $accumulator, mapReduce), as MongoDB's security
+    # checklist recommends when nothing needs it: the stack uses none of these, and a query filter that
+    # reaches the database can then not run code there. The CI mongo services (.gitlab-ci.yml,
+    # .github/workflows/test.yml) use the same flag, so a query that relies on it fails in the tests
+    # first. The image's entrypoint still appends --bind_ip_all.
+    command: ["mongod", "--noscripting"]
     volumes:
       - mongo_data:/data/db
     healthcheck:

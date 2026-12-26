@@ -111,6 +111,10 @@ jobs:
     services:
       mongo:
         image: mongo:7
+        # Server-side JavaScript off, as in docker-compose.yml: a query that relies
+        # on $where, $function or mapReduce fails here instead of in production.
+        # GitHub takes `command` as a string, not a list (supported since 2026-04).
+        command: mongod --noscripting
         ports:
           - 27017:27017
     env:
@@ -157,6 +161,8 @@ jobs:
     services:
       mongo:
         image: mongo:7
+        # Server-side JavaScript off, as in api-test and docker-compose.yml.
+        command: mongod --noscripting
     env:
       # Classic ports in CI (no lt dev / Caddy). The App E2E tests read these
       # env vars and fall back to localhost:3000/3001 when unset, so the same
