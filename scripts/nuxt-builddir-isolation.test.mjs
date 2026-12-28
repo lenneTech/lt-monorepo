@@ -104,7 +104,7 @@ const PINNED_MEMBER_CHAIN =
   `NUXT_BUILD_DIR=${CHECK_DIR} pnpm install --frozen-lockfile && NUXT_BUILD_DIR=${CHECK_DIR} pnpm audit && ` +
   'pnpm run lint';
 
-describe("DEV-2720 — the runner's own package-manager steps write .nuxt-check", () => {
+describe("the runner's own package-manager steps write .nuxt-check", () => {
   it('the hoisted install is pinned', () => {
     const { installCmd } = buildGroups([asProject('projects/app', UNPINNED_MEMBER_CHAIN)]);
     assert.ok(installCmd, 'the chain no longer yields a hoisted install — there is nothing left to pin');
@@ -197,7 +197,7 @@ describe("DEV-2720 — the runner's own package-manager steps write .nuxt-check"
   });
 });
 
-describe('DEV-2720 — pinCheckBuildDir', () => {
+describe('pinCheckBuildDir', () => {
   it('pins install/ci/audit and nothing else', () => {
     assert.equal(
       pinCheckBuildDir('pnpm install --frozen-lockfile'),
@@ -246,8 +246,8 @@ describe('the report names the command, not the pin', () => {
   });
 });
 
-describe('DEV-2723 — the raw chains pin their package-manager steps themselves', () => {
-  // DEV-2720 pinned the RUNNER. Starting `check:raw` / `check:fix` / `check:naf`
+describe('the raw chains pin their package-manager steps themselves', () => {
+  // The RUNNER is pinned. Starting `check:raw` / `check:fix` / `check:naf`
   // directly bypasses the runner and would otherwise bypass its pin too, so the
   // chains carry the pin as well. Both layers are idempotent
   // (`pinCheckBuildDir` never double-prefixes), so they compose.
@@ -319,7 +319,7 @@ describe('DEV-2723 — the raw chains pin their package-manager steps themselves
   });
 });
 
-describe('DEV-2720 — the runner exposes its helpers without running', () => {
+describe('the runner exposes its helpers without running', () => {
   const probe = join(tmpdir(), `check-import-probe-${process.pid}.mjs`);
   after(() => {
     try {

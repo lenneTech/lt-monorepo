@@ -1,6 +1,6 @@
 // Contract: the override guard must FIRE on the shape that shipped.
 //
-// The defect it exists for: in `offers`, nine of twelve pnpm overrides had
+// The defect it exists for: in one project, nine of twelve pnpm overrides had
 // drifted below their advisory's fixed-in version — fast-uri pinned to 3.1.3
 // while the fix was 3.1.6, and eight more like it. Each looked in the diff
 // exactly like a security fix. Each closed nothing, for months.
@@ -330,7 +330,7 @@ describe('check-overrides — an override that does not reach the path', () => {
 });
 
 describe('check-overrides — advisories with no published fix', () => {
-  // `patched_versions: <0.0.0` is npm's spelling for "no fix exists". offers has
+  // `patched_versions: <0.0.0` is npm's spelling for "no fix exists". That project has
   // three of these (image-size twice, extract-zip). Reporting them as TOO LOW
   // would send the reader hunting for a version number that does not exist.
   it('does not fail the build, since no target could make it green', () => {
@@ -632,7 +632,7 @@ describe('check-overrides — suppressed advisories that got a fix', () => {
   const GHSA = 'GHSA-w3rx-r6r6-pgpr';
 
   it('stays quiet while the advisory genuinely has no fix', () => {
-    // The state offers is in: three advisories with patched_versions <0.0.0.
+    // The state that project is in: three advisories with patched_versions <0.0.0.
     // Suppressing those is legitimate, and must not cost a red build forever.
     // "Genuinely" is a claim about the REGISTRY, not about the advisory's field —
     // see the next describe — so the fixture says what the registry carries.
@@ -663,7 +663,7 @@ describe('check-overrides — suppressed advisories that got a fix', () => {
    * end that leaves a real, unfixable finding with nowhere to go but a red build
    * forever, or the guard switched off for that entry.
    *
-   * Measured case (lt-crm, 2026-10-06): three `simple-git` advisories, one
+   * Measured case (a generated project, 2026-10-06): three `simple-git` advisories, one
    * CRITICAL requiring >=4.0.1, reachable only through
    * `nuxt > @nuxt/devtools > simple-git`. simple-git 4 dropped the default export
    * @nuxt/devtools imports, so the override made `nuxt prepare` fail outright; the

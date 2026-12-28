@@ -4,7 +4,7 @@
 // `vue-tsc` / `tsc` saturate the machine like a build, but a chain step reads
 // `pnpm run typecheck:tests` and contains neither "build" nor "tsc". Unclassified it
 // fell through to `other`, ran outside the build⊥test gate and alongside the API e2e
-// suite the gate protects (DEV-2654, DEV-2658). Driven through `buildGroups` and
+// suite the gate protects. Driven through `buildGroups` and
 // `gateClass`, the two exports `runGroup` reads, so a narrowed branch in the private
 // `classify()` cannot pass unnoticed.
 import assert from 'node:assert/strict';

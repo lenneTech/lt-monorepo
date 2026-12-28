@@ -93,7 +93,7 @@ const failed = (res, needle) => res.problems.some((p) => p.includes(needle));
 const mongoJob = (service, vars = '    FF_NETWORK_PER_BUILD: "true"\n') =>
   `api:test:\n  stage: test\n  services:\n${service}  variables:\n${vars}`;
 
-describe('mongo isolation rule — arming across YAML spellings (DEV-3068)', () => {
+describe('mongo isolation rule — arming across YAML spellings', () => {
   // Each of these is valid GitLab and declares a MongoDB service. The rule must
   // ARM on every one; the original `- name: mongo:` regex armed on only the first.
   const spellings = {
@@ -183,7 +183,7 @@ describe('mongo isolation rule — where the flag is allowed to live', () => {
 const dindJob = (service, vars = '    FF_NETWORK_PER_BUILD: "true"\n') =>
   `turboops-build:\n  stage: turboops-build\n  image: docker:29-dind\n  services:\n${service}  variables:\n${vars}  script:\n    - docker compose build api app\n`;
 
-describe('dind isolation rule — a Docker daemon without TLS stays off the shared bridge (DEV-3934)', () => {
+describe('dind isolation rule — a Docker daemon without TLS stays off the shared bridge', () => {
   // Driven from both sides, like the mongo rule above: a positive control proving it
   // ARMS on each spelling, and a negative control proving it FIRES without the flag.
   const spellings = {
@@ -668,7 +668,7 @@ describe('scriptInvocations parsing', () => {
 
   /**
    * GitLab does NOT work that way, and reading it as if it did produced two false
-   * positives against a generated project (lt-crm, DEV-2997). GitLab concatenates
+   * positives against a generated project. GitLab concatenates
    * the items of a `script:` block into ONE shell script, so a `cd` on one item is
    * still in effect on the next. Its `app:test` relied on exactly that:
    *

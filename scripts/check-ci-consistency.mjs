@@ -39,7 +39,7 @@
  *      as pod sidecars and Shell executors have no service containers at all, so
  *      the flag is a REQUEST that a runner may ignore (it also loses to a
  *      `network_mode` in config.toml). See the rule name below, which says so.
- *      The same rule covers Docker-in-Docker services (DEV-3934), which fail
+ *      The same rule covers Docker-in-Docker services, which fail
  *      neither green nor loudly: the job works either way, it is simply exposed.
  *      With `DOCKER_TLS_CERTDIR: ""` the dind daemon listens on tcp 2375 without
  *      TLS or authentication, so on the default bridge any container on that host
@@ -559,7 +559,7 @@ function resolveCd(from, target) {
  * `app:test` runs `- cd projects/api && pnpm run build` and then
  * `- pnpm run start:e2e:dist` as the next item, the per-item reading attributed the
  * second call to the workspace root and claimed the job "dies on ERR_PNPM_NO_SCRIPT" —
- * for a job that had been green the whole time (lt-crm, DEV-2997). A guard that cries
+ * for a job that had been green the whole time in a generated project. A guard that cries
  * wolf about a working pipeline gets muted, and then it is worth nothing on the day it
  * is right.
  */

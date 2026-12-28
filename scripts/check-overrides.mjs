@@ -38,7 +38,7 @@
  * for. In both cases the entry stays in package.json looking exactly like it did
  * on the day it worked.
  *
- * This is not hypothetical. In the `offers` project NINE of twelve overrides had
+ * This is not hypothetical. In one project NINE of twelve overrides had
  * drifted below their advisory's fixed-in version — fast-uri pinned to 3.1.3
  * while the fix was 3.1.6, ip-address to 10.2.0 against 10.3.1, js-yaml to 4.3.0
  * against 4.3.1, and six more. Every one of them had been added deliberately,
@@ -49,7 +49,7 @@
  * That distinction is the entire point of this script. Reading an audit report
  * with no overrides in view, a maintainer sees "another transitive advisory I
  * probably cannot fix". Reading it against the override list, the same line
- * becomes "the fix is already wired — the number is just too low". In `offers`
+ * becomes "the fix is already wired — the number is just too low". In that project
  * that was the difference for nine of twelve findings.
  *
  * Reported classes:
@@ -359,7 +359,7 @@ const suppressed = [
  * and the only ways out were a permanently red build or switching the guard off
  * for that entry.
  *
- * Measured in lt-crm 2026-10-06: three `simple-git` advisories (one CRITICAL)
+ * Measured in a generated project on 2026-10-06: three `simple-git` advisories (one CRITICAL)
  * reachable only via `nuxt > @nuxt/devtools > simple-git`. The CRITICAL names
  * `>=4.0.1`; simple-git 4 dropped the default export that @nuxt/devtools
  * imports, so the override made `nuxt prepare` fail outright. The newest devtools

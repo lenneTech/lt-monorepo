@@ -231,7 +231,7 @@ function classify(cmd) {
  * is deliberately CONSERVATIVE: a bare `test` step is treated as sensitive even
  * though a project's may be light, because the two failure directions are not
  * symmetric — too wide costs wall-clock, too narrow costs the flaky-suite bug
- * this gate exists to fix (DEV-2524).
+ * this gate exists to fix.
  */
 export function gateClass(step) {
   if (step.kind === 'build') return 'build';
@@ -885,7 +885,7 @@ export function buildGroups(projects) {
 // Runs a group's steps in order, recording results + live state. Stops early
 // when another project already failed (abort.hit). The `gate` keeps CPU-heavy
 // steps (build, typecheck) from overlapping a contention-sensitive test suite
-// across groups (DEV-2524, cause 2) — see build-test-gate.mjs.
+// across groups — see build-test-gate.mjs.
 async function runGroup(group, states, results, abort, gate) {
   const rel = group.project.rel;
   const st = states.get(rel);
@@ -893,7 +893,7 @@ async function runGroup(group, states, results, abort, gate) {
   for (const step of group.steps) {
     if (abort.hit) return;
     // A parallel `nuxt build` saturating the machine tips the API e2e suite's
-    // Better-Auth session validation into intermittent 401/500 (DEV-2524). Hold
+    // Better-Auth session validation into intermittent 401/500. Hold
     // the two-class gate so heavy CPU work and a sensitive test suite never
     // overlap across groups; same-class steps still run concurrently and every
     // other step kind ignores the gate entirely.
@@ -1058,7 +1058,7 @@ async function main() {
   const abort = { failure: null, hit: false };
   // Serializes CPU-heavy `build` steps against the contention-sensitive `test`
   // suites across groups so a parallel `nuxt build` can never destabilize the
-  // API-e2e run (DEV-2524). Inert in --sequential mode (steps never overlap).
+  // API-e2e run. Inert in --sequential mode (steps never overlap).
   const gate = createBuildTestGate();
   const ticker = TTY ? setInterval(() => drawLive(statusLines(order, states)), 80) : null;
   if (TTY) drawLive(statusLines(order, states));

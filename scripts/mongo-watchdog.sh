@@ -4,8 +4,7 @@
 #
 #   scripts/mongo-watchdog.sh <host> <port> -- <command> [args...]
 #
-# Why this exists (provenance: lenne.tech DEV-3068 — internal tracker; everything
-# needed to act on it is in this file, the ID is for the template maintainers):
+# Why this exists:
 # when the mongo SERVICE CONTAINER disappears mid-job, every later DB call waits
 # out MongoDB's 30 s server-selection timeout. With Playwright's own retries that
 # is ~95 s per test, so one infrastructure fault burns ~19 min per shard while

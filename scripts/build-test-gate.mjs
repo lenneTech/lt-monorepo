@@ -1,12 +1,12 @@
 /**
  * Cross-group mutual exclusion between CPU-heavy steps and contention-sensitive
- * test suites (DEV-2524, cause 2).
+ * test suites.
  *
  * The root check wrapper (scripts/check.mjs) runs each workspace project's step
  * chain concurrently by default. The api group's `test` step is the API e2e
  * suite, whose Better-Auth session validation is sensitive to CPU contention:
  * it tips into intermittent 401/500 the moment another group saturates the
- * machine — most reliably the app group's `nuxt build`. Measured in DEV-2524:
+ * machine — most reliably the app group's `nuxt build`. Measured once:
  * the same commit was red under the parallel run and green (2418/2418) under
  * `--sequential`. This gate guarantees a heavy step and a sensitive test step
  * never run at the same time, while:

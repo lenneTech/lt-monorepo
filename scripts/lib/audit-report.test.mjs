@@ -431,7 +431,7 @@ describe('configuredRegistry', () => {
     // Measured 2026-10-06 with pnpm 11.14.0: with npm_config_registry pointing at a dead port,
     // `pnpm audit --json` still returned a normal report from npmjs.org. A probe that followed
     // the variable asked a registry the audit never talked to, and a stub answering there turned
-    // an unreachable audit registry into "clean" (SEC-001, wave 2b review).
+    // an unreachable audit registry into "clean".
     const dead = 'http://127.0.0.1:9/';
     assert.notEqual(configuredRegistry({ NPM_CONFIG_REGISTRY: dead, npm_config_registry: dead }), dead);
     assert.equal(

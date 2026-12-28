@@ -5,7 +5,7 @@ import { createBuildTestGate } from './build-test-gate.mjs';
 
 const tick = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
 
-describe('createBuildTestGate (DEV-2524)', () => {
+describe('createBuildTestGate', () => {
   it('lets same-class steps run concurrently (no global mutex)', async () => {
     const gate = createBuildTestGate();
     await gate.acquire('test');
