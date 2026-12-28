@@ -54,17 +54,14 @@ describe('signal guard wiring', () => {
     assert.match(readFileSync(join(root, '.gitlab-ci.yml'), 'utf8'), /^ {4}- pnpm run test:scripts$/m);
   });
 
-  it('installs bash before the GitLab lint job runs test:scripts', () => {
-    // That job runs on node:24-alpine, which ships no bash, and mongo-watchdog.test.mjs spawns
-    // the watchdog under bash: without the install all 12 of its tests fail and `lint` goes red
-    // in every generated project. The template's own CI cannot see this, it only runs on GitHub.
+  it('runs the GitLab lint job on an image that has glibc, bash and pgrep', () => {
+    // `oxlint --type-aware` starts tsgolint, a glibc binary, and test:scripts spawns bash and
+    // pgrep. Alpine lacks glibc and bash, `-slim` lacks pgrep; with either, `lint` goes red in every
+    // generated project. The template's own CI cannot see this, it only runs on GitHub.
     const gitlab = readFileSync(join(dirname(GUARD), '..', '..', '.gitlab-ci.yml'), 'utf8');
-    const bash = gitlab.search(/^ {4}- apk add --no-cache bash$/m);
-    assert.ok(bash >= 0, 'no `apk add --no-cache bash` step in .gitlab-ci.yml');
-    assert.ok(
-      bash < gitlab.search(/^ {4}- pnpm run test:scripts$/m),
-      'bash must be installed before test:scripts runs',
-    );
+    const lint = gitlab.match(/^lint:\n(?:(?: .*)?\n)+/m)?.[0] ?? '';
+    assert.match(lint, /^ {4}- pnpm run test:scripts$/m);
+    assert.match(lint, /^ {2}image: node:24-bookworm$/m);
   });
 
   it('is loaded in this test process', () => {

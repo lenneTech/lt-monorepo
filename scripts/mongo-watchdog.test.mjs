@@ -80,16 +80,17 @@ function watchdog(port, command, { env = {}, onStart, started } = {}) {
     child.on('close', (code) => resolve({ code, out }));
     // A spawn that never starts emits `error` and NEVER `close`, so without this
     // the promise stays pending forever and the whole suite hangs until the CI job
-    // timeout kills it. That is not hypothetical: a generated project (lt-crm,
-    // DEV-2997) wired `test:scripts` into a `lint` job on `node:24-alpine`, which
+    // timeout kills it. That is not hypothetical: a generated project
+    // wired `test:scripts` into a `lint` job on `node:24-alpine`, which
     // ships no bash — the job burned its full 1 h budget before failing, instead of
-    // the ~1 s this rejection costs. `apk add bash` is the actual fix; this makes
-    // the NEXT missing interpreter cost a second rather than an hour.
+    // the ~1 s this rejection costs. An image with bash (now `node:24-bookworm`) is
+    // the actual fix; this makes the NEXT missing interpreter cost a second rather
+    // than an hour.
     child.on('error', (err) => reject(new Error(`could not spawn \`bash ${SCRIPT}\`: ${err.message}`)));
   });
 }
 
-describe('mongo-watchdog — exit code passthrough (DEV-3068)', { concurrency: true }, () => {
+describe('mongo-watchdog — exit code passthrough', { concurrency: true }, () => {
   it('passes a successful run through as 0', async () => {
     const { port } = await listener();
     const { code } = await watchdog(port, ['sh', '-c', 'sleep 2; exit 0']);

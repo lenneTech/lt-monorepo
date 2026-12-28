@@ -24,7 +24,7 @@ image: node:24-alpine
 #
 # Deployment runs on TurboOps. Requires two CI/CD variables + one repo file:
 #   TURBOOPS_PROJECT  the TurboOps project slug (= registry namespace + login user)
-#   TURBOOPS_TOKEN    the TurboOps project token (mark it masked)
+#   TURBOOPS_TOKEN    the TurboOps project token (masked and protected; protect dev and main first)
 #   .turboops.json    { "project": "<slug>" } in the repo root
 # Run `lt deployment create` to generate the file and print the exact setup steps.
 # ======================================================================================================================
@@ -84,6 +84,11 @@ variables:
 lint:
   stage: test
   extends: .distributed
+  # glibc, NOT the pipeline default `node:24-alpine`: `oxlint --type-aware` starts the
+  # native `tsgolint` binary, which is linked against glibc since oxlint-tsgolint 7.1.
+  # On Alpine it fails with `spawnSync …/tsgolint ENOENT` although the file is there.
+  # Not `-slim`: `test:scripts` below needs `pgrep`, which only the full image ships.
+  image: node:24-bookworm
   script:
     # Playwright image/package drift — a bumped @playwright/test against a stale CI
     # image reds the whole E2E suite at browser launch. `app:test` lists this job in
@@ -106,11 +111,6 @@ lint:
     - pnpm run typecheck
     # The repository's own script tests, under the signal guard that lets a test
     # signal only the children it spawned (scripts/support/signal-guard.mjs).
-    # bash first: this job runs on the global node:24-alpine image, which ships none,
-    # and scripts/mongo-watchdog.test.mjs runs the watchdog under bash. Without it all
-    # 12 of its tests fail with `spawn bash ENOENT`, `lint` goes red, and `app:test`
-    # (which needs `lint`) never starts.
-    - apk add --no-cache bash
     - pnpm run test:scripts
 
 # Security audit — mirrors the `audit` step of `pnpm run check`, and BLOCKING.
@@ -537,7 +537,7 @@ turboops-build:
   services:
     - docker:29-dind
   variables:
-    # Its own network per build, as in api:test and app:test (DEV-3934). With TLS off
+    # Its own network per build, as in api:test and app:test. With TLS off
     # (see DOCKER_TLS_CERTDIR above), a dind service on the runner host's shared
     # default bridge can be driven by every other container on that host, including
     # the CI job of another project: it could swap the production image between
