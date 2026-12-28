@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.20.1](https://github.com/lenneTech/lt-monorepo/compare/v3.20.0...v3.20.1) (2026-12-28)
+
+### Bug Fixes
+
+* **ci:** run the GitLab lint job on node:24-bookworm ([efa252b](https://github.com/lenneTech/lt-monorepo/commit/efa252ba754e679380c952aa8ea420a8f38923eb))
+
+### Documentation
+
+* **scripts:** reword comments and test titles ([46bb46f](https://github.com/lenneTech/lt-monorepo/commit/46bb46fa1b49e95412d9701a177b02190e89794d))
+
 ## [3.20.0](https://github.com/lenneTech/lt-monorepo/compare/v3.19.1...v3.20.0) (2026-12-27)
 
 ### Features
