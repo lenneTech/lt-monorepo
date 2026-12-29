@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.20.2](https://github.com/lenneTech/lt-monorepo/compare/v3.20.1...v3.20.2) (2026-12-29)
+
+### CI/CD
+
+* **github:** pin actions to commits and log in to the registry with the docker CLI ([63afcc7](https://github.com/lenneTech/lt-monorepo/commit/63afcc7074f0a1e300a5f3152c83aff277b8fd09))
+
+### Chores
+
+* **deps:** raise oxlint to 1.100.0 and oxfmt to 0.85.0 ([3eb1b75](https://github.com/lenneTech/lt-monorepo/commit/3eb1b753eba3e2f583371999742c6edd96a1fc67))
+
 ## [3.20.1](https://github.com/lenneTech/lt-monorepo/compare/v3.20.0...v3.20.1) (2026-12-28)
 
 ### Bug Fixes
