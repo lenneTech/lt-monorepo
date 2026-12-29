@@ -76,15 +76,11 @@ jobs:
       TURBOOPS_PROJECT: ${{ vars.TURBOOPS_PROJECT || secrets.TURBOOPS_PROJECT }}
       TURBOOPS_TOKEN: ${{ secrets.TURBOOPS_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Verify TurboOps setup
         run: sh scripts/turboops-guard.sh
       - name: Log in to the TurboOps registry
-        uses: docker/login-action@v4
-        with:
-          registry: registry.turbo-ops.de
-          username: ${{ env.TURBOOPS_PROJECT }}
-          password: ${{ env.TURBOOPS_TOKEN }}
+        run: printf '%s' "$TURBOOPS_TOKEN" | docker login registry.turbo-ops.de --username "$TURBOOPS_PROJECT" --password-stdin
       - name: Build and push images
         env:
           IMAGE_NAME: registry.turbo-ops.de/${{ env.TURBOOPS_PROJECT }}
@@ -106,8 +102,8 @@ jobs:
       TURBOOPS_PROJECT: ${{ vars.TURBOOPS_PROJECT || secrets.TURBOOPS_PROJECT }}
       TURBOOPS_TOKEN: ${{ secrets.TURBOOPS_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           check-latest: true
