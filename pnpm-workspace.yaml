@@ -93,6 +93,12 @@ auditConfig:
 # path needs it.
 overrides: {}
 
+# Supply-chain hold-back: never resolve a version published less than a day ago, so a compromised
+# release has time to be detected and unpublished. pnpm 11's own default, set explicitly so the policy
+# cannot change silently with the tool. This file becomes the root of every generated workspace, so
+# the setting reaches projects/api and projects/app as well.
+minimumReleaseAge: 1440
+
 # Packages allowed past the `minimumReleaseAge` quarantine. pnpm appends here
 # automatically when an override targets a release younger than the threshold.
 # Empty since 2026-11-02, together with `overrides:` above.
