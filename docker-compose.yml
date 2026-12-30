@@ -23,7 +23,9 @@
 #   IMAGE_NAME  container registry image prefix (e.g. registry.example.com/project)
 #   IMAGE_TAG   image tag = CI commit SHA (defaults to "latest"/"unknown" locally)
 #   BUILD_NUMBER  CI pipeline counter for APP_VERSION_BUILD (empty locally)
-# Runtime config (DB URI, secrets, …) is injected by the platform at deploy time.
+#   MONGO_INITDB_ROOT_USERNAME, MONGO_INITDB_ROOT_PASSWORD  MongoDB login, required (see `mongo`)
+# Runtime config (DB URI, secrets, …) is injected by the platform at deploy time, each variable on
+# the service that reads it.
 #
 # MongoDB only. A project on nest-server-starter's PostgreSQL variant (PROJECT_SQL_ENGINE in
 # projects/api/src/config.env.ts) does not deploy with this file: `docker stack deploy` refuses
@@ -43,6 +45,19 @@ services:
     # .github/workflows/test.yml) use the same flag, so a query that relies on it fails in the tests
     # first. The image's entrypoint still appends --bind_ip_all.
     command: ["mongod", "--noscripting"]
+    # MongoDB never runs without a login. Without both values the deploy stops before anything reaches
+    # the server (TurboOps resolves `${NAME:?text}` against the variables of this service), and
+    # `docker compose` refuses to load the file. With both set, the image creates this root user on an
+    # EMPTY data directory and starts mongod with --auth; the API's NSC__MONGOOSE__URI then carries the
+    # same user and password with `?authSource=admin`. A volume that already holds data gets no user
+    # this way: create it there first (migration-guides/3.21.0.md). Generate the password as hex
+    # (`openssl rand -hex 24`), base64 contains `/`, which the URI would need percent-encoded.
+    # Set both on the mongo service, not on the stage: TurboOps hands stage variables to every service.
+    # The CI mongo services stay without a login: they hold test data only and are reachable from
+    # their own job only (GitLab: FF_NETWORK_PER_BUILD, GitHub: one runner per job).
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?set the MongoDB root user on the mongo service}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?set the MongoDB root password on the mongo service}
     volumes:
       - mongo_data:/data/db
     healthcheck:

@@ -322,6 +322,8 @@ To deploy the project and use new features, you need to follow these steps:
 
 Deployments run on TurboOps; `lt deployment create` prints the setup. As long as neither `TURBOOPS_PROJECT` nor `TURBOOPS_TOKEN` is set as a CI/CD variable, the pipelines skip the TurboOps build and deploy jobs, so a project that does not deploy to TurboOps (yet) keeps green pipelines. GitLab passes protected variables only to protected branches: if you protect the two variables, protect `dev` as well, or its deploy jobs do not appear.
 
+MongoDB runs with a login only: set `MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD` on the `mongo` service of each stage, and the same user and password in the API's `NSC__MONGOOSE__URI` (`mongodb://<user>:<password>@<stack>_mongo:27017/<db>?authSource=admin`). Without them the deploy stops before anything reaches the server. Set every variable on the service that reads it rather than on the stage, because TurboOps hands stage variables to every service. A stage whose database already holds data needs the user created there first: see `migration-guides/3.21.0.md`.
+
 New deployments keep the old database. Make sure that your system might not work properly with the new features and an old db-instance
 
 ### Build identity / drift detection

@@ -84,6 +84,11 @@ jobs:
       - name: Build and push images
         env:
           IMAGE_NAME: registry.turbo-ops.de/${{ env.TURBOOPS_PROJECT }}
+          # `docker compose` resolves the whole file, also the services it does not build, and the
+          # mongo login is required there (docker-compose.yml). The build never uses these two: no
+          # image contains them, and the real values live on the mongo service in TurboOps.
+          MONGO_INITDB_ROOT_USERNAME: not-used-by-the-build
+          MONGO_INITDB_ROOT_PASSWORD: not-used-by-the-build
         run: |
           # Both images read the commit at runtime from a runner-stage ENV, so no build
           # layer depends on it and both stay cacheable. An earlier `--no-cache app`

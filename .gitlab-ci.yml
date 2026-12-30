@@ -549,6 +549,11 @@ turboops-build:
     # migration-guides/3.18.4.md), so a runner that blocks public DNS fails the build.
     # scripts/check-ci-consistency.mjs requires it for every dind service.
     FF_NETWORK_PER_BUILD: "true"
+    # `docker compose` resolves the whole file, also the services it does not build, and the
+    # mongo login is required there (docker-compose.yml). The build never uses these two: no
+    # image contains them, and the real values live on the mongo service in TurboOps.
+    MONGO_INITDB_ROOT_USERNAME: not-used-by-the-build
+    MONGO_INITDB_ROOT_PASSWORD: not-used-by-the-build
   # Download NOTHING from earlier stages. Without this GitLab's default hands this
   # job the `build` artifacts (projects/api/dist + projects/app/.output) and every
   # shard's test-results — straight into the workspace where `docker compose build`
