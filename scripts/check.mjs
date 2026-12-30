@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @lt-check-wrapper 3.20.2
+// @lt-check-wrapper 3.21.0
 /**
  * Quiet, report-driven wrapper around the project `check` pipeline.
  *

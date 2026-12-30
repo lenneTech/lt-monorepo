@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.21.0](https://github.com/lenneTech/lt-monorepo/compare/v3.20.2...v3.21.0) (2026-12-30)
+
+### Features
+
+* **compose:** require a login for the MongoDB service ([0874bdb](https://github.com/lenneTech/lt-monorepo/commit/0874bdb676b225011ba932a044c74eb10314db53))
+
+### Build System
+
+* **pnpm:** set the release-age hold-back explicitly ([67f02f5](https://github.com/lenneTech/lt-monorepo/commit/67f02f50db3e7ab390c0699894249cb9e63dd1cf))
+
 ## [3.20.2](https://github.com/lenneTech/lt-monorepo/compare/v3.20.1...v3.20.2) (2026-12-29)
 
 ### CI/CD
