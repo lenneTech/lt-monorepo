@@ -61,10 +61,20 @@ services:
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      # HOME=/tmp: the image sets HOME to the data directory, so every check would leave a mongosh
+      # log file in the volume.
+      test: ["CMD", "env", "HOME=/tmp", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 30s
       timeout: 10s
       retries: 3
+      # Swarm adds a task to the service's DNS name only after its first passing check. With
+      # nothing but `interval`, that check runs 30 s after every start, and an API restarting in
+      # the same deploy cannot resolve the host meanwhile: its migrations give up with
+      # `getaddrinfo ENOTFOUND` and the deploy is rolled back. Checking every 2 s until the first
+      # pass makes MongoDB reachable within seconds; after that the 30 s interval applies.
+      # `start_interval` needs Docker Engine 25 or newer, older versions refuse the file.
+      start_period: 40s
+      start_interval: 2s
     # Memory limits are load-bearing, not cosmetic. Node sizes its default V8 heap from the cgroup
     # limit (uv_get_constrained_memory) — with NO limit declared it reads the HOST's memory instead,
     # so on a 32 GB node a container happily targets a multi-GB heap and the host OOM-killer decides
