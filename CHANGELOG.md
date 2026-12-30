@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.21.1](https://github.com/lenneTech/lt-monorepo/compare/v3.21.0...v3.21.1) (2026-12-30)
+
+### Bug Fixes
+
+* **compose:** make a restarted MongoDB reachable within seconds ([1713a62](https://github.com/lenneTech/lt-monorepo/commit/1713a62fa71026d6de81ded3be99352018611354))
+
 ## [3.21.0](https://github.com/lenneTech/lt-monorepo/compare/v3.20.2...v3.21.0) (2026-12-30)
 
 ### Features
