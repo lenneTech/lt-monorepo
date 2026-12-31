@@ -114,10 +114,11 @@ jobs:
           check-latest: true
       - name: Verify TurboOps setup
         run: sh scripts/turboops-guard.sh
-      # Pinned to the major: an unpinned global install would let a breaking 2.x
-      # release take down every deployment without a repo change.
+      # Fixed version, no install scripts: this package receives the deployment token, so a new release
+      # must never run here unseen. `--before` freezes the packages below it too. Raise version and
+      # date together, by hand, after a look at the release.
       - name: Install the TurboOps CLI
-        run: npm install -g @turboops/cli@^1
+        run: npm install -g --ignore-scripts --before=2026-12-31T10:00:00Z @turboops/cli@1.0.169
       - name: Roll the stage
         # `--compose` forces the compose upload independent of project.detectedConfig;
         # without it a freshly created project can fall into the broken single-service

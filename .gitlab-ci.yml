@@ -571,8 +571,9 @@ turboops-build:
     - if: '($TURBOOPS_PROJECT || $TURBOOPS_TOKEN) && ($CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main")'
 
 # dev branch → `dev` stage
-# The CLI is pinned to its major: an unpinned `npm install -g` would let a
-# breaking 2.x release take down every deployment without a repo change.
+# The CLI has a fixed version and no install scripts, and `--before` freezes the packages
+# below it: this job hands it the deployment token, so nothing new may run here unseen.
+# Raise version and date together, by hand, after a look at the release.
 deploy-dev:
   stage: deploy
   image: node:24-alpine
@@ -581,7 +582,7 @@ deploy-dev:
   dependencies: []
   before_script:
     - !reference [.turboops-guard, script]
-    - npm install -g @turboops/cli@^1
+    - npm install -g --ignore-scripts --before=2026-12-31T10:00:00Z @turboops/cli@1.0.169
     - turbo config set token "$TURBOOPS_TOKEN"
   script:
     # `--compose` forces the compose upload independent of project.detectedConfig;
@@ -600,7 +601,7 @@ deploy-prod:
   dependencies: []
   before_script:
     - !reference [.turboops-guard, script]
-    - npm install -g @turboops/cli@^1
+    - npm install -g --ignore-scripts --before=2026-12-31T10:00:00Z @turboops/cli@1.0.169
     - turbo config set token "$TURBOOPS_TOKEN"
   script:
     # `--compose` forces the compose upload independent of project.detectedConfig;
